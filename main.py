@@ -1,19 +1,14 @@
 import os
 
-ENTRY = (
-    "If you can't reproduce it, you're guessing: shrink it to the smallest "
-    "failing case, print what you merely assumed, then change one thing per test."
-)
+# Fixed entry text, revised to name trap and move.
+
+ENTRY = "When it fails only in production, log the inputs you swore were impossible; the bug is usually your assumption wearing a timestamp."
 
 
-def main() -> None:
-    print(ENTRY)
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(ENTRY + "\n")
-    except OSError:
-        pass
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
